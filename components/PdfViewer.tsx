@@ -25,7 +25,6 @@ function injectPdfCss() {
         position: absolute;
         white-space: pre;
         transform-origin: 0 0;
-        color: blue;
         font-family: inherit;
       }
 
