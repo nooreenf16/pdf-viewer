@@ -1,7 +1,11 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 function IndexPopup() {
   const [data, setData] = useState("")
+  useEffect(() => {
+    console.log("IndexPopup mounted")
+    console.log("Rendering IndexPopup with data:", data)
+  }, [data])
 
   return (
     <div
@@ -16,6 +20,7 @@ function IndexPopup() {
         Extension!
       </h2>
       <input onChange={(e) => setData(e.target.value)} value={data} />
+      <button onClick={() => alert("Button clicked!")}>Click me</button>
       <a href="https://docs.plasmo.com" target="_blank">
         View Docs
       </a>
