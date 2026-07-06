@@ -172,6 +172,14 @@ async function loadPdf(
 
         await textLayer.render()
 
+        textLayerDiv.style.width = `${viewport.width}px`
+        textLayerDiv.style.height = `${viewport.height}px`
+
+        // pdf.js's built-in span CSS reads --total-scale-factor for font-size.
+        // --scale-factor is kept too since older internals/templates may still use it.
+        textLayerDiv.style.setProperty("--scale-factor", String(scale))
+        textLayerDiv.style.setProperty("--total-scale-factor", String(scale))
+
         applyFontFamilies(textLayerDiv, textContent)
 
         wrapper.appendChild(canvas)

@@ -1,5 +1,10 @@
-// tabs/pdf-viewer.tsx
+// // tabs/pdf-viewer.tsx
 import { useEffect, useState } from "react"
+import "react-pdf/dist/Page/TextLayer.css"
+import "react-pdf/dist/Page/AnnotationLayer.css"
+
+import "~lib/pdfjs-init"
+
 import { PDFViewer } from "~components/PdfViewer"
 
 export default function PDFViewerPage() {

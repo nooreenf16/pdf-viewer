@@ -1,0 +1,170 @@
+
+// interface Props {
+//     url: string
+// }
+
+// import { pdfjs } from "react-pdf"
+
+// pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+//     "pdfjs-dist/build/pdf.worker.min.mjs",
+//     import.meta.url
+// ).toString()
+
+// export default function PDFViewer() {
+//     const [numPages, setNumPages] = useState<number>(0)
+//     // const [error, setError] = useState<string | null>(null)
+
+//     const [pdfUrl, setPdfUrl] = useState<string | null>(null)
+//     const [error, setError] = useState<string | null>(null)
+
+//     console.log("PDF Viewer page loaded")
+
+//     useEffect(() => {
+//         const params = new URLSearchParams(window.location.search)
+//         const raw = params.get("file") ?? params.get("pdf")
+
+//         if (!raw) {
+//             setError("No PDF URL provided.")
+//             return
+//         }
+
+//         setPdfUrl(decodeURIComponent(raw))
+//     }, [])
+
+//     if (error) return <div style={{ padding: 24, color: "red" }}>{error}</div>
+//     if (!pdfUrl) return <div style={{ padding: 24 }}>Loading…</div>
+
+//     console.log("PDF Viewer component loaded with URL:", pdfUrl)
+
+//     return (
+//         <div
+//             style={{
+//                 width: "100%",
+//                 minHeight: "100vh",
+//                 background: "#525659",
+//                 display: "flex",
+//                 flexDirection: "column",
+//                 alignItems: "center",
+//                 gap: "12px",
+//                 padding: "20px 0",
+//             }}
+//         >
+//             {error && (
+//                 <div style={{ color: "salmon", textAlign: "center", paddingTop: 40 }}>
+//                     {error}
+//                 </div>
+//             )}
+
+//             <Document
+//                 file={pdfUrl}
+//                 loading={
+//                     <div style={{ color: "white", textAlign: "center", paddingTop: 40 }}>
+//                         Loading PDF...
+//                     </div>
+//                 }
+//                 onLoadSuccess={({ numPages }) => setNumPages(numPages)}
+//                 onLoadError={(err) => {
+//                     console.error(err)
+//                     setError(err?.message ?? String(err))
+//                 }}
+//             >
+//                 {Array.from({ length: numPages }, (_, i) => (
+//                     <Page
+//                         key={`page_${i + 1}`}
+//                         pageNumber={i + 1}
+//                         scale={1.5}
+//                         renderTextLayer
+//                         renderAnnotationLayer={false}
+//                         className="pdf-debug-page"
+//                     />
+//                 ))}
+
+//             </Document>
+//         </div>
+//     )
+// }
+// import { useEffect, useState } from "react"
+// import { Document, Page, pdfjs } from "react-pdf"
+// import "react-pdf/dist/Page/TextLayer.css"
+// import "react-pdf/dist/Page/AnnotationLayer.css"
+
+// // Worker setup (IMPORTANT)
+// const workerSrc =
+//     typeof chrome !== "undefined" && chrome.runtime?.getURL
+//         ? chrome.runtime.getURL("pdf.worker.min.mjs")
+//         : `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`
+
+// pdfjs.GlobalWorkerOptions.workerSrc = workerSrc
+
+// export function PDFViewer() {
+//     const [numPages, setNumPages] = useState(0)
+//     const [pdfUrl, setPdfUrl] = useState<string | null>(null)
+//     const [error, setError] = useState<string | null>(null)
+
+//     useEffect(() => {
+//         const params = new URLSearchParams(window.location.search)
+//         const raw = params.get("file") ?? params.get("pdf")
+
+//         if (!raw) {
+//             setError("No PDF URL provided.")
+//             return
+//         }
+
+//         setPdfUrl(decodeURIComponent(raw))
+//     }, [])
+
+//     if (error) {
+//         return (
+//             <div style={{ padding: 24, color: "red" }}>
+//                 {error}
+//             </div>
+//         )
+//     }
+
+//     if (!pdfUrl) {
+//         return (
+//             <div style={{ padding: 24, color: "white" }}>
+//                 Loading…
+//             </div>
+//         )
+//     }
+
+//     return (
+//         <div
+//             style={{
+//                 width: "100%",
+//                 minHeight: "100vh",
+//                 background: "#525659",
+//                 display: "flex",
+//                 flexDirection: "column",
+//                 alignItems: "center",
+//                 gap: "12px",
+//                 padding: "20px 0",
+//             }}
+//         >
+//             <Document
+//                 file={pdfUrl}
+//                 loading={
+//                     <div style={{ color: "white", textAlign: "center", paddingTop: 40 }}>
+//                         Loading PDF...
+//                     </div>
+//                 }
+//                 onLoadSuccess={({ numPages }) => setNumPages(numPages)}
+//                 onLoadError={(err) => {
+//                     console.error(err)
+//                     setError(err?.message ?? String(err))
+//                 }}
+//             >
+//                 {Array.from({ length: numPages }).map((_, i) => (
+//                     <Page
+//                         key={i + 1}
+//                         pageNumber={i + 1}
+//                         scale={1.5}
+//                         renderTextLayer
+//                         renderAnnotationLayer={false}
+//                     />
+//                 ))}
+//             </Document>
+//         </div>
+//     )
+// }
